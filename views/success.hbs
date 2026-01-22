@@ -1,0 +1,74 @@
+<!-- Updated success page to display payment status with appropriate messaging -->
+<main>
+  <div class="mt-40 text-center">
+    {{#if isSuccess}}
+      <h1 class="text-success">
+        <i class="far fa-check-circle"></i>
+        Success!
+      </h1>
+    {{else if isProcessing}}
+      <h1 class="text-info">
+        <i class="fas fa-spinner fa-spin"></i>
+        Processing
+      </h1>
+    {{else if paymentIntentId}}
+      <h1 class="text-danger">
+        <i class="far fa-times-circle"></i>
+        Payment Failed
+      </h1>
+    {{else}}
+      <h1 class="text-warning">
+        <i class="fas fa-exclamation-triangle"></i>
+        Error
+      </h1>
+    {{/if}}
+  </div>
+  <div class="mt-40 text-center">
+    {{#if paymentIntentId}}
+      <div class="card mx-auto" style="max-width: 400px;">
+        <div class="card-body">
+          {{#if isSuccess}}
+            <h5 class="card-title text-success">Payment Confirmation</h5>
+          {{else if isProcessing}}
+            <h5 class="card-title text-info">Payment Processing</h5>
+          {{else}}
+            <h5 class="card-title text-danger">Payment Unsuccessful</h5>
+          {{/if}}
+          <hr>
+          <p class="card-text">
+            <strong>Status:</strong> {{statusMessage}}
+          </p>
+          {{#if isSuccess}}
+            <p class="card-text">
+              <strong>Total Amount:</strong> $<span class="amount" data-amount="{{amount}}"></span> {{currency}}
+            </p>
+          {{/if}}
+          <p class="card-text">
+            <strong>Payment Intent ID:</strong><br>
+            <code>{{paymentIntentId}}</code>
+          </p>
+          <hr>
+          {{#if isSuccess}}
+            <p class="text-muted small">Thank you for your purchase!</p>
+            <a href="/" class="btn btn-primary">Continue Shopping</a>
+          {{else if isProcessing}}
+            <p class="text-muted small">We'll update you when the payment completes.</p>
+            <a href="/" class="btn btn-primary">Return to Home</a>
+          {{else}}
+            <p class="text-muted small">Please try again or use a different payment method.</p>
+            <a href="/" class="btn btn-primary">Try Again</a>
+          {{/if}}
+        </div>
+      </div>
+    {{else}}
+      <div class="alert alert-warning">
+        {{#if error}}
+          {{error}}
+        {{else}}
+          No payment information available.
+        {{/if}}
+      </div>
+      <a href="/" class="btn btn-primary">Return to Home</a>
+    {{/if}}
+  </div>
+</main>
