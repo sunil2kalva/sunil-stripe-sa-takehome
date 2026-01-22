@@ -13,11 +13,20 @@ A simple e-commerce application for purchasing books, integrated with Stripe Pay
 
 1. Clone the repository:
 ```bash
-git clone https://github.com/sunil2kalva/sa-takehome-project-node && cd sa-takehome-project-node
+git clone https://github.com/sunil-stripe-sa-takehome
+```
+
+2. Change to project directory:
+```bash
+cd sunil-stripe-sa-takehome
+```
+
+3. Install dependencies:
+```bash
 npm install
 ```
 
-2. Configure environment variables:
+4. Configure environment variables:
    - Rename `sample.env` to `.env` (or create a new `.env` file)
    - Add your Stripe API keys:
 ```
@@ -25,12 +34,12 @@ STRIPE_SECRET_KEY=sk_test_your_secret_key
 STRIPE_PUBLISHABLE_KEY=pk_test_your_publishable_key
 ```
 
-3. Run the application:
+5. Run the application:
 ```bash
 npm start
 ```
 
-4. Open http://localhost:3000 in your browser
+6. Open http://localhost:3000 in your browser
 
 ### Testing Payments
 Use Stripe test card numbers:
